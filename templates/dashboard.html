@@ -1,0 +1,70 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Banking Dashboard</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+    <div class="dashboard">
+
+        <header>
+            <h1>Banking Dashboard</h1>
+            <p>Welcome, {{ session.username }}!</p>
+
+            <form method="POST" action="{{ url_for('logout') }}" class="logout-form">
+                <input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
+                <button type="submit" class="logout-btn">Logout</button>
+            </form>
+        </header>
+
+        {% with messages = get_flashed_messages(with_categories=true) %}
+            {% for category, message in messages %}
+                <div class="message {{ category }}">{{ message }}</div>
+            {% endfor %}
+        {% endwith %}
+
+        <section class="balance-card">
+            <h2>Available Balance</h2>
+            <h1>₹{{ "%.2f"|format(account.balance) }}</h1>
+        </section>
+
+        <section class="actions">
+            <a href="{{ url_for('deposit') }}">Deposit Money</a>
+            <a href="{{ url_for('withdraw') }}">Withdraw Money</a>
+            <a href="{{ url_for('transfer') }}">Transfer Money</a>
+        </section>
+
+        <section class="transactions">
+            <h2>Transaction History</h2>
+
+            {% if transactions %}
+                <table>
+                    <thead>
+                        <tr>
+                            <th>Transaction ID</th>
+                            <th>Type</th>
+                            <th>Amount</th>
+                            <th>Date</th>
+                        </tr>
+                    </thead>
+
+                    <tbody>
+                        {% for transaction in transactions %}
+                            <tr>
+                                <td>{{ transaction.id }}</td>
+                                <td>{{ transaction.transaction_type }}</td>
+                                <td>₹{{ "%.2f"|format(transaction.amount) }}</td>
+                                <td>{{ transaction.date }}</td>
+                            </tr>
+                        {% endfor %}
+                    </tbody>
+                </table>
+            {% else %}
+                <p>No transactions available yet.</p>
+            {% endif %}
+        </section>
+    </div>
+</body>
+</html>

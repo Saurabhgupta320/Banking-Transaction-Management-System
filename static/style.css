@@ -1,0 +1,326 @@
+```css
+/* =================================
+   ADVENTURE BANKING THEME
+================================= */
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    font-family: 'Segoe UI', Arial, sans-serif;
+}
+
+body {
+    min-height: 100vh;
+    background:
+        linear-gradient(rgba(5, 20, 35, 0.65), rgba(5, 20, 35, 0.82)),
+        url("https://images.unsplash.com/photo-1470770841072-f978cf4d019e")
+        center/cover fixed no-repeat;
+
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    padding: 30px;
+    color: #ffffff;
+}
+
+/* LOGIN AND REGISTER GLASS CARD */
+
+.container {
+    width: 100%;
+    max-width: 430px;
+    padding: 38px;
+
+    background: rgba(255, 255, 255, 0.13);
+    backdrop-filter: blur(18px);
+    -webkit-backdrop-filter: blur(18px);
+
+    border: 1px solid rgba(255, 255, 255, 0.25);
+    border-radius: 20px;
+
+    text-align: center;
+
+    box-shadow: 0 15px 45px rgba(0, 0, 0, 0.35);
+}
+
+h1 {
+    margin-bottom: 12px;
+    color: #ffffff;
+    font-size: 29px;
+}
+
+p {
+    margin-bottom: 22px;
+    color: #e0eaf0;
+}
+
+/* FORMS */
+
+form {
+    display: flex;
+    flex-direction: column;
+    gap: 15px;
+}
+
+input {
+    width: 100%;
+    padding: 15px;
+
+    background: rgba(255, 255, 255, 0.92);
+    border: 1px solid transparent;
+    border-radius: 10px;
+
+    font-size: 15px;
+    outline: none;
+    color: #173b50;
+    transition: 0.3s;
+}
+
+input:focus {
+    border-color: #5eead4;
+    box-shadow: 0 0 12px rgba(94, 234, 212, 0.4);
+}
+
+/* BUTTONS */
+
+button {
+    padding: 15px;
+
+    background: linear-gradient(135deg, #0f766e, #14b8a6);
+    color: white;
+
+    border: none;
+    border-radius: 10px;
+
+    font-size: 16px;
+    font-weight: bold;
+    cursor: pointer;
+
+    transition: 0.3s;
+}
+
+button:hover {
+    transform: translateY(-3px);
+    box-shadow: 0 8px 20px rgba(20, 184, 166, 0.35);
+}
+
+/* LINKS */
+
+a {
+    display: inline-block;
+    margin-top: 18px;
+
+    color: #5eead4;
+    text-decoration: none;
+    font-weight: bold;
+
+    transition: 0.3s;
+}
+
+a:hover {
+    color: #ffffff;
+    text-decoration: underline;
+}
+
+/* ALERT MESSAGES */
+
+.message {
+    padding: 12px;
+    margin-bottom: 15px;
+    border-radius: 8px;
+}
+
+.success {
+    background: #d1fae5;
+    color: #065f46;
+}
+
+.error {
+    background: #fee2e2;
+    color: #991b1b;
+}
+
+/* =================================
+   DASHBOARD
+================================= */
+
+.dashboard {
+    width: 100%;
+    max-width: 1100px;
+
+    background: rgba(255, 255, 255, 0.96);
+    color: #263746;
+
+    padding: 35px;
+    border-radius: 20px;
+
+    box-shadow: 0 15px 45px rgba(0, 0, 0, 0.35);
+}
+
+/* HEADER */
+
+header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 15px;
+    margin-bottom: 30px;
+}
+
+header h1 {
+    margin: 0;
+    color: #173b50;
+}
+
+header p {
+    margin: 5px 0 0;
+    color: #64748b;
+}
+
+/* LOGOUT */
+
+.logout-btn {
+    background: #dc3545;
+    color: white;
+
+    padding: 11px 20px;
+    border-radius: 8px;
+    margin: 0;
+}
+
+.logout-btn:hover {
+    background: #b91c1c;
+    text-decoration: none;
+}
+
+/* BALANCE CARD */
+
+.balance-card {
+    background: linear-gradient(135deg, #134e4a, #0f766e, #0d9488);
+
+    color: white;
+    padding: 32px;
+
+    border-radius: 16px;
+    margin-bottom: 28px;
+
+    box-shadow: 0 10px 25px rgba(15, 118, 110, 0.25);
+}
+
+.balance-card h2 {
+    font-size: 19px;
+    margin-bottom: 15px;
+    color: #ccfbf1;
+}
+
+.balance-card h1 {
+    color: white;
+    font-size: 36px;
+}
+
+/* ACTION BUTTONS */
+
+.actions {
+    display: flex;
+    gap: 15px;
+    flex-wrap: wrap;
+    margin-bottom: 35px;
+}
+
+.actions a {
+    flex: 1;
+    min-width: 150px;
+
+    text-align: center;
+    padding: 16px;
+
+    background: #0f766e;
+    color: white;
+
+    border-radius: 10px;
+    margin: 0;
+
+    transition: 0.3s;
+}
+
+.actions a:hover {
+    background: #115e59;
+    transform: translateY(-3px);
+    text-decoration: none;
+}
+
+/* TRANSACTION HISTORY */
+
+.transactions h2 {
+    margin-bottom: 20px;
+    color: #173b50;
+}
+
+table {
+    width: 100%;
+    border-collapse: collapse;
+    background: white;
+    border-radius: 10px;
+    overflow: hidden;
+}
+
+th, td {
+    padding: 15px;
+    border-bottom: 1px solid #e2e8f0;
+    text-align: left;
+}
+
+th {
+    background: #ccfbf1;
+    color: #134e4a;
+}
+
+tr:hover {
+    background: #f0fdfa;
+}
+
+/* =================================
+   MOBILE RESPONSIVE
+================================= */
+
+@media (max-width: 650px) {
+
+    body {
+        padding: 15px;
+        background-attachment: scroll;
+    }
+
+    .container {
+        padding: 25px;
+    }
+
+    .dashboard {
+        padding: 20px;
+    }
+
+    header {
+        flex-direction: column;
+        align-items: flex-start;
+    }
+
+    .balance-card h1 {
+        font-size: 28px;
+    }
+
+    .actions {
+        flex-direction: column;
+    }
+
+    .actions a {
+        width: 100%;
+    }
+
+    table {
+        font-size: 12px;
+    }
+
+    th, td {
+        padding: 9px;
+    }
+}
